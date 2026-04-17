@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little Hunt 🌿💕 - Level 6</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="memory-style.css">
+</head>
+<body>
+    <div class="level-container">
+        <h2>Level 6: Jar Memory 🧠</h2>
+        <p class="subtitle">Remember all those compliments you put in the jar?<br>Type as many as you can remember! (Spelling doesn't have to be perfect 🤫)</p>
+        
+        <div class="game-wrapper">
+            <div class="input-section">
+                <input type="text" id="compliment-input" placeholder="Type a compliment here..." autocomplete="off">
+                <button id="submit-btn" onclick="checkMemory()">Guess!</button>
+                <p id="feedback-message"></p>
+            </div>
+
+            <div class="pets-section">
+                <h3>Your Pet Army: <span id="score-text">0</span> / 27</h3>
+                <div id="pets-container">
+                    </div>
+            </div>
+            
+            <div class="found-section">
+                <h3>Found Compliments:</h3>
+                <div id="found-list" class="found-list"></div>
+            </div>
+        </div>
+
+        <button id="next-btn" style="display: none;" onclick="nextLevel()">You did amazing! Next Level 🌸</button>
+    </div>
+
+    <script src="memory-script.js"></script>
+</body>
+</html>

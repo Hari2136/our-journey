@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little Hunt 🌿💕 - Level 5</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="game-style.css">
+</head>
+<body>
+    <div class="level-container">
+        <h2>Level 5: Catch Our Cravings! 🧺</h2>
+        <p class="subtitle">Move the basket to catch ONLY the food we eat together.<br>Let the random stuff fall!</p>
+        
+        <div class="game-wrapper">
+            <div id="game-board">
+                <div id="start-screen" onclick="startGame()">
+                    <h3>Click here to start!</h3>
+                </div>
+                
+                <div id="basket">🧺</div>
+            </div>
+            
+            <div class="score-board">
+                <h3>Caught: <span id="score-text">0</span> / 6</h3>
+            </div>
+        </div>
+
+        <div id="win-screen" style="display: none;">
+            <h2>You caught them all! 🤤</h2>
+            <button id="reward-btn" onclick="showReward()">Claim your reward 🎁</button>
+            <p id="cringe-line" style="display: none;"></p>
+            <button id="next-btn" style="display: none;" onclick="nextLevel()">Move to Final Level 🌸</button>
+        </div>
+    </div>
+
+    <script src="game-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+/* Base Theme Consistency (Pastel Green) */
+body {
+    background-color: #f0fdf4;
+    color: #4a4a4a;
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    overflow: hidden; /* Prevents screen bounce during drag */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.level-container {
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+h2 {
+    font-family: 'Pacifico', cursive;
+    color: #2e7d32;
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #6b7280;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+/* Roadmap Area (Top Half) */
+#roadmap-container {
+    width: 90%;
+    max-width: 1000px;
+    height: 45vh; 
+    background-color: #ffffff;
+    border: 4px solid #a7f3d0;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(167, 243, 208, 0.5);
+    position: relative;
+    overflow: visible; 
+}
+
+/* The SVG Road Line */
+.road-line {
+    stroke: #34d399; 
+    stroke-width: 12;
+    fill: none;
+    stroke-dasharray: 20, 20; 
+    stroke-linecap: round;
+}
+
+/* Droppable Pin Targets along the road */
+.pin {
+    width: 25px;
+    height: 25px;
+    background-color: #f9fafb;
+    border: 4px solid #34d399;
+    border-radius: 50%;
+    position: absolute;
+    transform: translate(-50%, -50%); 
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+/* Visually highlight pin when item is held over it */
+.pin.over {
+    transform: translate(-50%, -50%) scale(1.5);
+    background-color: #d1fae5;
+    border-color: #059669;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+}
+
+/* Memory Pile Area (Bottom Half) */
+.pile-wrapper {
+    margin-top: 30px;
+    width: 100%;
+    text-align: center;
+}
+
+.pile-wrapper h3 {
+    color: #059669;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.memory-pile {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+    min-height: 120px; 
+}
+
+/* Draggable Memory Card Styling */
+.memory-card {
+    background-color: #fffbef;
+    border: 2px solid #f3e8c4;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    cursor: grab;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative; 
+    transition: box-shadow 0.2s, transform 0.1s ease-out;
+}
+
+.memory-card:hover {
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    z-index: 50;
+}
+
+.memory-card .pixel-art { margin-bottom: 5px; }
+
+.memory-card .event-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #374151;
+}
+
+/* Custom Physics Dragging State */
+.memory-card.dragging {
+    cursor: grabbing;
+    position: fixed; 
+    z-index: 1000;
+    pointer-events: none; /* Crucial so we can detect pins underneath */
+    transform-origin: 50% 0%; 
+    box-shadow: 10px 15px 25px rgba(0,0,0,0.2);
+}
+
+/* State when dropped on correct pin (Snapped) */
+.memory-card.snapped {
+    cursor: default;
+    position: absolute; 
+    z-index: 20;
+    box-shadow: 0 0 15px rgba(52, 211, 153, 0.4);
+    border-color: #10b981;
+    transform: translate(-50%, -50%) !important; 
+    background-color: #f0fdf4;
+}
+
+/* Transition to points Overlay screen fill heart */
+.final-heart-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: #fbcfe8; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 2s ease-in-out;
+}
+
+.final-heart-screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.heart-box {
+    background: white;
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 600px;
+    border: 5px solid #ec4899;
+}
+
+.heart-box h1 {
+    font-family: 'Pacifico', cursive;
+    color: #db2777;
+    font-size: 40px;
+    margin-top: 0;
+    text-align: left;
+}
+
+.heart-box p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #374151;
+    font-weight: 600;
+}
+
+.heart-box .signature {
+    font-family: 'Pacifico', cursive;
+    color: #ec4899;
+    font-size: 24px;
+    margin-top: 30px;
+    text-align: right;
+}

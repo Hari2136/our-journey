@@ -1,0 +1,271 @@
+/* Base Theme Consistency */
+body {
+    background-color: #f0fdf4; 
+    color: #4a4a4a;
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    overflow: hidden; /* Prevents screen from bouncing while dragging */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.level-container {
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+h2 {
+    font-family: 'Pacifico', cursive;
+    color: #2e7d32;
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #6b7280;
+    margin-bottom: 20px;
+}
+
+/* Layout - Side by Side */
+.game-layout {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Centers both the pile and jar vertically */
+    gap: 40px;
+    width: 100%;
+    max-width: 1100px;
+    height: 70vh; /* Keeps it contained within the screen */
+}
+
+/* List Styling (Left Side - The "Pile") */
+.list-wrapper {
+    flex: 1.5; /* Gives the notes a bit more room than the jar */
+    text-align: center;
+    max-width: 650px;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 20px;
+    border-radius: 20px;
+    border: 2px dashed #a7f3d0;
+}
+
+.list-title {
+    font-size: 20px;
+    color: #059669;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+/* Changed from column to wrap! */
+.compliments-list {
+    display: flex;
+    flex-wrap: wrap; /* This makes them wrap to the next line instead of going straight down */
+    justify-content: center;
+    align-content: center;
+    gap: 12px;
+    position: relative;
+    height: 100%;
+}
+
+/* Compliment "Paper Cutout" Styling */
+.compliment-item {
+    background-color: #fffbef; 
+    color: #374151;
+    font-family: 'Reenie Beanie', cursive; 
+    font-size: 22px; /* Slightly smaller to fit them all nicely */
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 4px;
+    box-shadow: 2px 3px 5px rgba(0,0,0,0.1);
+    cursor: grab;
+    user-select: none;
+    display: inline-block;
+    border: 1px solid #f3e8c4;
+    position: relative; 
+    transform: rotate(-1deg);
+    transition: box-shadow 0.2s, transform 0.1s ease-out; 
+}
+
+.compliment-item:hover {
+    box-shadow: 4px 5px 10px rgba(0,0,0,0.15);
+    transform: scale(1.05) !important; /* Tiny pop effect on hover */
+    z-index: 10;
+}
+
+.compliment-item.dragging {
+    cursor: grabbing;
+    position: fixed; 
+    z-index: 1000;
+    pointer-events: none; 
+    transform-origin: 50% 0%; 
+    box-shadow: 10px 15px 25px rgba(0,0,0,0.2);
+}
+
+.compliment-item.finale-item {
+    color: #be185d;
+    background-color: #fff1f2;
+    border: 2px solid #fecdd3;
+    font-size: 28px;
+    padding: 12px 24px;
+    animation: glow 1.5s infinite alternate;
+}
+
+/* Jar Styling (Right Side) */
+.jar-wrapper {
+    flex: 1;
+    max-width: 300px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.jar {
+    width: 220px;
+    height: 320px;
+    position: relative;
+}
+
+.jar-glass {
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    border: 6px solid #e0e7ff; 
+    border-radius: 20px 20px 40px 40px;
+    box-shadow: inset 0 0 20px rgba(255,255,255,0.5), 0 10px 20px rgba(0,0,0,0.1);
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden; 
+    z-index: 2;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.jar-rim {
+    width: 140px;
+    height: 25px;
+    background: #e0e7ff;
+    border-radius: 10px;
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+.liquid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%; 
+    background: linear-gradient(180deg, #fbcfe8 0%, #f472b6 100%);
+    transition: height 0.4s ease-out; 
+    border-radius: 0 0 34px 34px;
+    z-index: 1;
+}
+
+.heart-bubble {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.5); 
+    width: 12px;
+    height: 12px;
+    opacity: 0;
+    z-index: 2;
+    animation: floatHeart 3s infinite ease-in;
+    transform: rotate(-45deg);
+}
+
+.heart-bubble::before,
+.heart-bubble::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: inherit;
+    border-radius: 50%;
+}
+
+.heart-bubble::before { top: -6px; left: 0; }
+.heart-bubble::after { left: 6px; top: 0; }
+
+.jar-glass.over {
+    border-color: #34d399; 
+    box-shadow: 0 0 25px rgba(52, 211, 153, 0.5);
+}
+
+@keyframes dissolve {
+    0% { transform: scale(1) translateY(0); opacity: 1; }
+    100% { transform: scale(0.2) translateY(100px); opacity: 0; }
+}
+
+@keyframes floatHeart {
+    0% { bottom: 0; opacity: 0; transform: rotate(-45deg) scale(0.5); }
+    20% { opacity: 0.8; }
+    80% { opacity: 0.8; }
+    100% { bottom: 100%; opacity: 0; transform: rotate(-45deg) scale(1.2); }
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 5px rgba(219, 39, 119, 0.3); }
+    100% { box-shadow: 0 0 15px rgba(219, 39, 119, 0.7); border-color: #db2777; }
+}
+
+/* Main Finale Screen Fill */
+.finale-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f472b6; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none; 
+    transition: opacity 1.5s ease-in-out;
+}
+
+.finale-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.finale-overlay h1 {
+    font-family: 'Pacifico', cursive;
+    color: white;
+    font-size: 60px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    margin-bottom: 40px;
+}
+
+#next-level-btn {
+    padding: 15px 40px;
+    background-color: white;
+    color: #db2777;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+}
+
+#next-level-btn:hover {
+    transform: scale(1.05);
+}

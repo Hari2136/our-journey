@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little Hunt 🌿💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="landing-container">
+        <div class="left-section">
+            <img src="your-photo.jpg" alt="Us" class="our-photo">
+        </div>
+        <div class="right-section">
+            <h2>Welcome, Monnuuuuu...! 💕</h2>
+            <p class="subtitle">Enter our special dates to unlock your surprise...</p>
+            
+            <div class="code-container" id="code1-inputs">
+                <h3>I wonder what this is</h3>
+                <input type="text" maxlength="1" class="code-digit">
+                <input type="text" maxlength="1" class="code-digit">
+                <input type="text" maxlength="1" class="code-digit">
+                <input type="text" maxlength="1" class="code-digit">
+            </div>
+
+            <div class="code-container" id="code2-inputs">
+                <h3>Hmmmm...Something related?</h3>
+                <input type="text" maxlength="1" class="code-digit">
+                <input type="text" maxlength="1" class="code-digit">
+                <input type="text" maxlength="1" class="code-digit">
+                <input type="text" maxlength="1" class="code-digit">
+            </div>
+
+            <button class="hint-btn" onclick="showHint()">Need a tiny hint? ✨</button>
+            <p id="hint-text" style="display: none;">"You and I came into this world..although maybe you came from heaven 🥺"</p>
+            
+            <p id="validation-message"></p>
+            <button id="start-hunt-btn" style="display: none;" onclick="startHunt()">Let's Begin! 🌸</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

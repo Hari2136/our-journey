@@ -1,0 +1,201 @@
+/* Base Theme (Light Green) */
+body {
+    background-color: #f0fdf4;
+    color: #4a4a4a;
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: background-color 1.5s ease, color 1.5s ease;
+}
+
+.level-container {
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+}
+
+h2 {
+    font-family: 'Pacifico', cursive;
+    color: #2e7d32;
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #6b7280;
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+/* Quiz Card */
+.quiz-card {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(167, 243, 208, 0.6);
+}
+
+#question-text {
+    font-size: 22px;
+    color: #059669;
+    margin-bottom: 25px;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.option-btn {
+    padding: 15px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #f9fafb;
+    color: #374151;
+    border: 2px solid #d1fae5;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.option-btn:hover {
+    background-color: #ecfdf5;
+    border-color: #34d399;
+    transform: translateY(-2px);
+}
+
+.option-btn.wrong {
+    background-color: #fef2f2 !important;
+    border-color: #ef4444 !important;
+    color: #dc2626 !important;
+    animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.option-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+#feedback-message {
+    height: 25px;
+    color: #ef4444;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+#next-btn, #ready-btn {
+    padding: 12px 30px;
+    background-color: #10b981;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 18px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    margin-top: 10px;
+}
+
+/* ========================================= */
+/* DARK VIBE STYLES (Activated via JS) */
+/* ========================================= */
+
+body.dark-mode {
+    background-color: #1a0505; 
+    color: #fecaca;
+}
+
+body.dark-mode h2 {
+    color: #ef4444;
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+body.dark-mode .subtitle {
+    color: #fca5a5;
+}
+
+.frisky-title {
+    font-size: 40px !important;
+}
+
+.frisky-question {
+    font-size: 28px;
+    color: #fecaca;
+    margin-bottom: 40px;
+}
+
+.final-options {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.frisky-btn {
+    padding: 15px 40px;
+    font-size: 22px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.yes-btn {
+    background-color: #dc2626;
+    color: white;
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
+}
+
+.yes-btn:hover {
+    background-color: #b91c1c;
+    transform: scale(1.1);
+}
+
+.no-btn {
+    background-color: #4b5563;
+    color: #d1d5db;
+    transition: all 1s ease-in-out; 
+}
+
+.no-btn.tricked {
+    background-color: #dc2626;
+    color: white;
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
+    transform: scale(1.1);
+}
+
+#trick-text {
+    transition: opacity 0.4s ease-in-out;
+}
+
+/* New styling for the very final message */
+#final-message {
+    font-size: 24px;
+    color: #ef4444;
+    margin-top: 40px;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 1.5s ease-in;
+    text-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+}
+
+#final-message.visible {
+    opacity: 1;
+}

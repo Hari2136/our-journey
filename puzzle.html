@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little Hunt 🌿💕 - Level 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="puzzle-style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h2>Level 2: We Love these words! 🔍</h2>
+        <p class="subtitle">Click the <strong>first letter</strong>, then the <strong>last letter</strong> to highlight a word.</p>
+        
+        <div class="layout-wrapper">
+            <div id="grid-container"></div>
+            
+            <div class="word-list-container">
+                <h3>Words to Find:</h3>
+                <ul id="word-list"></ul>
+            </div>
+        </div>
+
+        <button class="hint-btn" onclick="showHint()">Need a tiny hint? ✨</button>
+        <p id="hint-text" style="display: none;">"Keep an eye out! Some of these might be spelled backwards or pointing up to the sky ☁️"</p>
+        
+        <button id="next-level-btn" style="display: none;" onclick="nextLevel()">Next Clue! 🌸</button>
+    </div>
+
+    <script src="puzzle-script.js"></script>
+</body>
+</html>

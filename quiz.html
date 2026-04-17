@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little Hunt 🌿💕 - Level 4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="quiz-style.css">
+</head>
+<body>
+    <div class="level-container" id="quiz-container">
+        <h2 id="quiz-title">Level 4: How well do you know me? 🤔</h2>
+        <p class="subtitle" id="quiz-subtitle">Answer carefully...</p>
+        
+        <div class="quiz-card">
+            <h3 id="question-text">Loading question...</h3>
+            <div class="options-grid" id="options-grid">
+                </div>
+            <p id="feedback-message"></p>
+            <button id="next-btn" style="display: none;" onclick="nextQuestion()">Next Question 🌸</button>
+        </div>
+    </div>
+
+    <div class="level-container" id="transition-container" style="display: none;">
+        <h2>Aha... 😈</h2>
+        <p class="subtitle">I'm just messing with you bbg, it would've shown incorrect no matter what you picked...</p>
+        <button id="ready-btn" onclick="triggerDarkVibe()">Ready for the real question?</button>
+    </div>
+
+    <div class="level-container" id="finale-container" style="display: none;">
+        <h2 class="frisky-title">Now tell me... 🥵</h2>
+        <h3 class="frisky-question">Are you gonna suck it like the good lil girl you are?...</h3>
+        
+        <div class="final-options">
+            <button class="frisky-btn yes-btn" onclick="finishGame()">Yes 😏</button>
+            <button class="frisky-btn no-btn" id="trick-btn" onclick="handleTrickClick()">
+                <span id="trick-text">No 🙄</span>
+            </button>
+        </div>
+        
+        <p id="final-message" style="display: none;">You never had a choice anyway 👅</p>
+    </div>
+
+    <script src="quiz-script.js"></script>
+</body>
+</html>

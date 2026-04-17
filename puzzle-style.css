@@ -1,0 +1,158 @@
+body {
+    background-color: #f0fdf4;
+    color: #4a4a4a;
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.game-container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(167, 243, 208, 0.6);
+    text-align: center;
+    max-width: 800px;
+    width: 95%;
+}
+
+h2 {
+    font-family: 'Pacifico', cursive;
+    color: #2e7d32;
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+.layout-wrapper {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+#grid-container {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 5px;
+    background-color: #e6fced;
+    padding: 15px;
+    border-radius: 16px;
+    border: 3px solid #a7f3d0;
+}
+
+.grid-cell {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 18px;
+    color: #047857;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.grid-cell:hover {
+    background-color: #d1fae5;
+    transform: scale(1.05);
+}
+
+.grid-cell.pending {
+    background-color: #f472b6; /* Cute pink for first click */
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(244, 114, 182, 0.5);
+}
+
+.grid-cell.found {
+    background-color: #10b981; /* Green when word is found */
+    color: white;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+.word-list-container {
+    text-align: left;
+    background-color: #f9fafb;
+    padding: 20px;
+    border-radius: 16px;
+    min-width: 150px;
+}
+
+.word-list-container h3 {
+    margin-top: 0;
+    color: #059669;
+}
+
+#word-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+#word-list li {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #4b5563;
+    transition: all 0.3s ease;
+}
+
+.word-found {
+    text-decoration: line-through;
+    color: #9ca3af !important;
+}
+
+/* Reusing the cute buttons from page 1 */
+.hint-btn {
+    padding: 8px 16px;
+    margin-top: 25px;
+    background-color: transparent;
+    color: #ec4899;
+    border: 2px dashed #fbcfe8;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.hint-btn:hover { background-color: #fdf2f8; border-color: #f9a8d4; }
+
+#hint-text {
+    margin-top: 15px;
+    color: #db2777;
+    font-style: italic;
+    background-color: #fdf2f8;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+#next-level-btn {
+    padding: 12px 30px;
+    margin-top: 25px;
+    background-color: #10b981;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 18px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    display: none;
+}

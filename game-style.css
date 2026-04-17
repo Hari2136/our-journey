@@ -1,0 +1,161 @@
+body {
+    background-color: #f0fdf4;
+    color: #4a4a4a;
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Prevents scrollbars during game */
+}
+
+.level-container {
+    text-align: center;
+    width: 95%;
+    max-width: 800px;
+}
+
+h2 {
+    font-family: 'Pacifico', cursive;
+    color: #2e7d32;
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #6b7280;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+/* Game Area */
+.game-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#game-board {
+    width: 100%;
+    max-width: 500px;
+    height: 60vh;
+    min-height: 400px;
+    background-color: #ffffff;
+    border: 4px solid #a7f3d0;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(167, 243, 208, 0.5);
+    cursor: none; /* Hides the default mouse cursor inside the game */
+    touch-action: none; /* Prevents swiping the screen on mobile */
+}
+
+#start-screen {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    cursor: pointer;
+}
+
+#start-screen h3 {
+    background: #10b981;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* The Basket */
+#basket {
+    position: absolute;
+    bottom: 10px;
+    font-size: 50px;
+    transform: translateX(-50%);
+    pointer-events: none; /* Lets mouse events pass through to the board */
+    z-index: 50;
+    text-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* Falling Food Items */
+.food-item {
+    position: absolute;
+    background-color: #fffbef;
+    border: 2px solid #f3e8c4;
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #374151;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    max-width: 140px; /* Keeps long names from breaking the box */
+    word-wrap: break-word;
+    transform: translateX(-50%); /* Centers the element on its x coordinate */
+    z-index: 10;
+}
+
+/* UI Elements */
+.score-board {
+    margin-top: 15px;
+    background: white;
+    padding: 10px 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 2px solid #d1fae5;
+}
+
+.score-board h3 {
+    margin: 0;
+    color: #059669;
+}
+
+#win-screen {
+    margin-top: 20px;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(167, 243, 208, 0.6);
+}
+
+#reward-btn, #next-btn {
+    padding: 12px 30px;
+    background-color: #ec4899;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 18px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+    margin: 10px;
+}
+
+#next-btn {
+    background-color: #10b981;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}
+
+#cringe-line {
+    font-size: 22px;
+    color: #db2777;
+    font-weight: bold;
+    font-family: 'Pacifico', cursive;
+    margin: 20px 0;
+    padding: 15px;
+    background: #fdf2f8;
+    border-radius: 15px;
+}

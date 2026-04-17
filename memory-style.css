@@ -1,0 +1,158 @@
+body {
+    background-color: #f0fdf4;
+    color: #4a4a4a;
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+.level-container {
+    text-align: center;
+    width: 95%;
+    max-width: 800px;
+}
+
+h2 {
+    font-family: 'Pacifico', cursive;
+    color: #2e7d32;
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #6b7280;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.game-wrapper {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(167, 243, 208, 0.6);
+}
+
+/* Input Styles */
+.input-section {
+    margin-bottom: 30px;
+}
+
+#compliment-input {
+    padding: 12px 20px;
+    font-size: 18px;
+    width: 60%;
+    max-width: 300px;
+    border: 2px solid #a7f3d0;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#compliment-input:focus {
+    border-color: #34d399;
+}
+
+#submit-btn {
+    padding: 12px 25px;
+    margin-left: 10px;
+    background-color: #10b981;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+#submit-btn:hover {
+    background-color: #059669;
+    transform: translateY(-2px);
+}
+
+#feedback-message {
+    height: 20px;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #ec4899;
+}
+
+/* Pets Container */
+.pets-section {
+    background-color: #f9fafb;
+    border: 2px dashed #d1fae5;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    min-height: 120px;
+}
+
+.pets-section h3 {
+    margin-top: 0;
+    color: #059669;
+}
+
+#pets-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    font-size: 35px;
+}
+
+.pet-icon {
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transform: scale(0);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0) rotate(-15deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Found Words List */
+.found-section h3 {
+    color: #6b7280;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.found-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.found-item {
+    background-color: #ecfdf5;
+    color: #047857;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid #a7f3d0;
+}
+
+#next-btn {
+    padding: 15px 35px;
+    margin-top: 25px;
+    background-color: #10b981;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 18px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: bold;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    animation: pulse 2s infinite;
+}
